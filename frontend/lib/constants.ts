@@ -2,8 +2,12 @@ import { Activity, Boxes, ClipboardList, History, LayoutDashboard, LogOut, MenuS
 import type { LucideIcon } from "lucide-react";
 import type { Role } from "@/types";
 
-export const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
-export const SOCKET_URL = process.env.NEXT_PUBLIC_SOCKET_URL || "http://localhost:5000";
+const browserBackendUrl = typeof window !== "undefined" && window.location.hostname !== "localhost"
+  ? `${window.location.protocol}//${window.location.hostname}:5000`
+  : "";
+
+export const API_URL = browserBackendUrl ? `${browserBackendUrl}/api` : process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
+export const SOCKET_URL = browserBackendUrl || process.env.NEXT_PUBLIC_SOCKET_URL || "http://localhost:5000";
 
 type NavItem = { href: string; label: string; icon: LucideIcon; roles: Role[] };
 

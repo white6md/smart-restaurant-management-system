@@ -55,7 +55,7 @@ async function run() {
   const tables = await Promise.all(
     [2, 2, 4, 4, 6, 8].map(async (capacity, index) => {
       const table = new Table({ number: String(index + 1), capacity, qrToken: crypto.randomUUID(), status: index < 2 ? "occupied" : "available" });
-      table.qrCode = await QRCode.toDataURL(`http://localhost:3000/qr/${table._id}?token=${table.qrToken}`);
+      table.qrCode = await QRCode.toDataURL(`${process.env.CLIENT_URL || "http://localhost:3000"}/qr/${table._id}?token=${table.qrToken}`);
       return table.save();
     })
   );

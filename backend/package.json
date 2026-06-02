@@ -8,7 +8,9 @@
     "dev": "nodemon server.js",
     "start": "node server.js",
     "seed": "node src/seed/seed.js",
-    "seed:menu": "node src/seed/seedMenu.js"
+    "seed:menu": "node src/seed/seedMenu.js",
+    "refresh:qr": "node src/seed/refreshTableQr.js",
+    "refresh:menu-images": "node src/seed/refreshMenuImages.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

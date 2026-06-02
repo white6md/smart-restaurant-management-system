@@ -5,7 +5,7 @@ let io;
 
 export function initSocket(server) {
   io = new Server(server, {
-    cors: { origin: env.clientUrl, credentials: true }
+    cors: { origin: env.clientUrls, credentials: true }
   });
 
   io.on("connection", (socket) => {

@@ -11,7 +11,9 @@
     "docker:stop-apps": "docker compose stop backend frontend",
     "install:all": "npm install --prefix backend && npm install --prefix frontend",
     "seed": "npm run seed --prefix backend",
-    "seed:menu": "npm run seed:menu --prefix backend"
+    "seed:menu": "npm run seed:menu --prefix backend",
+    "refresh:qr": "npm run refresh:qr --prefix backend",
+    "refresh:menu-images": "npm run refresh:menu-images --prefix backend"
   },
   "devDependencies": {
     "concurrently": "^8.2.2"

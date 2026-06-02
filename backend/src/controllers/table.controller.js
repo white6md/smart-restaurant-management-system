@@ -1,6 +1,7 @@
 import crypto from "crypto";
 import QRCode from "qrcode";
 import { body } from "express-validator";
+import { env } from "../config/env.js";
 import Table from "../models/Table.js";
 import { ApiError } from "../utils/apiError.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
@@ -10,8 +11,8 @@ export const tableRules = [
   body("capacity").isInt({ min: 1 }).withMessage("Sức chứa phải từ 1 trở lên")
 ];
 
-async function withQr(table, req) {
-  const url = `${req.headers.origin || "http://localhost:3000"}/qr/${table._id}?token=${table.qrToken}`;
+async function withQr(table) {
+  const url = `${env.clientUrl}/qr/${table._id}?token=${table.qrToken}`;
   table.qrCode = await QRCode.toDataURL(url);
   return table.save();
 }
@@ -27,7 +28,7 @@ export const createTable = asyncHandler(async (req, res) => {
     return Number.isNaN(number) ? max : Math.max(max, number);
   }, 0);
   const table = await Table.create({ capacity: req.body.capacity, number: String(maxNumber + 1), qrToken: crypto.randomUUID() });
-  await withQr(table, req);
+  await withQr(table);
   await logActivity({ actor: req.user._id, action: "table.create", entity: "Table", entityId: table._id });
   res.status(201).json(table);
 });
