@@ -1,4 +1,4 @@
-import { Activity, Boxes, ChefHat, CreditCard, LayoutDashboard, LogOut, MenuSquare, Table2, Users } from "lucide-react";
+import { Activity, Boxes, ClipboardList, History, LayoutDashboard, LogOut, MenuSquare, Settings, Table2, Users } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { Role } from "@/types";
 
@@ -9,13 +9,14 @@ type NavItem = { href: string; label: string; icon: LucideIcon; roles: Role[] };
 
 export const navItems: NavItem[] = [
   { href: "/dashboard", label: "Tổng quan", icon: LayoutDashboard, roles: ["admin", "manager"] },
-  { href: "/menu", label: "Thực đơn", icon: MenuSquare, roles: ["admin", "manager"] },
-  { href: "/tables", label: "Bàn ăn", icon: Table2, roles: ["admin", "manager", "staff"] },
-  { href: "/kitchen", label: "Bếp", icon: ChefHat, roles: ["admin", "manager", "staff"] },
-  { href: "/payments", label: "Thanh toán", icon: CreditCard, roles: ["admin", "manager", "staff"] },
-  { href: "/inventory", label: "Kho nguyên liệu", icon: Boxes, roles: ["admin", "manager"] },
+  { href: "/menu", label: "Thực đơn", icon: MenuSquare, roles: ["manager"] },
+  { href: "/orders", label: "Đơn hàng", icon: ClipboardList, roles: ["staff"] },
+  { href: "/order-history", label: "Lịch sử đơn hàng", icon: History, roles: ["staff"] },
+  { href: "/tables", label: "Bàn ăn", icon: Table2, roles: ["manager", "staff"] },
+  { href: "/inventory", label: "Kho nguyên liệu", icon: Boxes, roles: ["manager"] },
   { href: "/users", label: "Tài khoản", icon: Users, roles: ["admin"] },
   { href: "/activity", label: "Nhật ký", icon: Activity, roles: ["admin"] },
+  { href: "/settings", label: "Cài đặt", icon: Settings, roles: ["admin", "manager", "staff"] },
   { href: "/login", label: "Đăng xuất", icon: LogOut, roles: ["admin", "manager", "staff"] }
 ];
 
@@ -49,10 +50,4 @@ export const roleLabels: Record<string, string> = {
   admin: "Quản trị",
   manager: "Quản lý",
   staff: "Nhân viên"
-};
-
-export const paymentMethodLabels: Record<string, string> = {
-  cash: "Tiền mặt",
-  card: "Thẻ",
-  "e-wallet": "Ví điện tử"
 };

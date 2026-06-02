@@ -7,7 +7,6 @@ import { asyncHandler } from "../utils/asyncHandler.js";
 import { logActivity } from "../services/activity.service.js";
 
 export const tableRules = [
-  body("number").notEmpty().withMessage("Vui lòng nhập số bàn"),
   body("capacity").isInt({ min: 1 }).withMessage("Sức chứa phải từ 1 trở lên")
 ];
 
@@ -22,7 +21,12 @@ export const listTables = asyncHandler(async (_req, res) => {
 });
 
 export const createTable = asyncHandler(async (req, res) => {
-  const table = await Table.create({ ...req.body, qrToken: crypto.randomUUID() });
+  const tables = await Table.find().select("number").lean();
+  const maxNumber = tables.reduce((max, table) => {
+    const number = Number.parseInt(table.number, 10);
+    return Number.isNaN(number) ? max : Math.max(max, number);
+  }, 0);
+  const table = await Table.create({ capacity: req.body.capacity, number: String(maxNumber + 1), qrToken: crypto.randomUUID() });
   await withQr(table, req);
   await logActivity({ actor: req.user._id, action: "table.create", entity: "Table", entityId: table._id });
   res.status(201).json(table);

@@ -11,10 +11,12 @@ import Order from "../models/Order.js";
 import Payment from "../models/Payment.js";
 import ActivityLog from "../models/ActivityLog.js";
 import Notification from "../models/Notification.js";
+import { menuCategories, menuItems } from "./menuData.js";
 
 dotenv.config();
 
-const image = (name) => `https://images.unsplash.com/photo-1546069901-${name}?auto=format&fit=crop&w=900&q=80`;
+const baseUrl = process.env.API_PUBLIC_URL || `http://localhost:${process.env.PORT || 5000}`;
+const uploadUrl = (filename) => `${baseUrl}/uploads/${filename}`;
 
 async function run() {
   await connectDB();
@@ -36,17 +38,18 @@ async function run() {
     { name: "Nhân viên phục vụ", email: "staff@smartbite.local", password: "password123", role: "staff" }
   ]);
 
-  const [mains, drinks, desserts] = await Category.create([
-    { name: "Món chính", description: "Các món ăn chính cho bữa trưa và bữa tối" },
-    { name: "Đồ uống", description: "Cà phê, trà, nước ép và đồ uống đặc biệt" },
-    { name: "Tráng miệng", description: "Các món ngọt dùng sau bữa ăn" }
-  ]);
+  const createdCategories = await Category.create(menuCategories.map(({ name, description }) => ({ name, description })));
+  const categoryMap = new Map(menuCategories.map((category, index) => [category.key, createdCategories[index]._id]));
 
   const menu = await MenuItem.create([
-    { name: "Cơm gà sả nướng", description: "Gà nướng sả, cơm thơm, rau ăn kèm", price: 9.5, category: mains._id, image: image("4f5d36e68fce") },
-    { name: "Phở bò", description: "Nước dùng hầm chậm, bánh phở, rau thơm", price: 10.75, category: mains._id, image: image("cc3a8f67e8d4") },
-    { name: "Trà xoài đá", description: "Trà đen, xoài, chanh tươi", price: 3.25, category: drinks._id, image: image("5c9f4a5eec20") },
-    { name: "Panna cotta dừa", description: "Kem dừa, chanh dây, bạc hà", price: 4.5, category: desserts._id, image: image("412d4a5a279a") }
+    ...menuItems.map((item) => ({
+      name: item.name,
+      description: item.description,
+      price: item.price,
+      category: categoryMap.get(item.category),
+      image: uploadUrl(item.image),
+      isAvailable: true
+    }))
   ]);
 
   const tables = await Promise.all(
@@ -67,14 +70,14 @@ async function run() {
     {
       table: tables[0]._id,
       items: [{ menuItem: menu[0]._id, name: menu[0].name, price: menu[0].price, quantity: 2 }],
-      totalPrice: 19,
+      totalPrice: menu[0].price * 2,
       status: "paid",
       createdBy: staff._id
     },
     {
       table: tables[1]._id,
-      items: [{ menuItem: menu[1]._id, name: menu[1].name, price: menu[1].price, quantity: 1 }, { menuItem: menu[2]._id, name: menu[2].name, price: menu[2].price, quantity: 2 }],
-      totalPrice: 17.25,
+      items: [{ menuItem: menu[1]._id, name: menu[1].name, price: menu[1].price, quantity: 1 }, { menuItem: menu[8]._id, name: menu[8].name, price: menu[8].price, quantity: 2 }],
+      totalPrice: menu[1].price + menu[8].price * 2,
       status: "preparing",
       createdBy: staff._id
     }

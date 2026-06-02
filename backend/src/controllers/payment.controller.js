@@ -9,7 +9,7 @@ import { logActivity } from "../services/activity.service.js";
 
 export const paymentRules = [
   body("order").notEmpty().withMessage("Vui lòng chọn đơn hàng"),
-  body("method").isIn(["cash", "card", "e-wallet"]).withMessage("Phương thức thanh toán không hợp lệ")
+  body("method").equals("cash").withMessage("Chỉ hỗ trợ thanh toán tiền mặt")
 ];
 
 export const listPayments = asyncHandler(async (_req, res) => {
@@ -31,7 +31,8 @@ export const createPayment = asyncHandler(async (req, res) => {
   await order.save();
   await Table.findByIdAndUpdate(order.table, { status: "cleaning" });
   await logActivity({ actor: req.user._id, action: "payment.create", entity: "Payment", entityId: payment._id });
+  const populated = await order.populate("table");
   emitToStaff("payment:new", payment);
-  emitToTable(order.table, "order:update", order);
+  emitToTable(populated.table._id, "order:update", populated);
   res.status(201).json(payment);
 });

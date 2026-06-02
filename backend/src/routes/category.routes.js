@@ -6,8 +6,8 @@ import { validate } from "../middlewares/validate.middleware.js";
 const router = Router();
 
 router.get("/", listCategories);
-router.post("/", protect, authorize("admin", "manager"), categoryRules, validate, createCategory);
-router.put("/:id", protect, authorize("admin", "manager"), updateCategory);
-router.delete("/:id", protect, authorize("admin", "manager"), deleteCategory);
+router.post("/", protect, authorize("manager"), categoryRules, validate, createCategory);
+router.put("/:id", protect, authorize("manager"), updateCategory);
+router.delete("/:id", protect, authorize("manager"), deleteCategory);
 
 export default router;

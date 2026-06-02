@@ -8,6 +8,8 @@ import { Button } from "@/components/Button";
 import { Input } from "@/components/Input";
 import { StatusBadge } from "@/components/StatusBadge";
 import { useSocket } from "@/hooks/useSocket";
+import { formatCurrency } from "@/lib/format";
+import { statusLabels } from "@/lib/constants";
 import { api } from "@/services/api";
 import type { MenuItem, Order, Table } from "@/types";
 
@@ -29,7 +31,14 @@ export default function QrMenuPage({ params }: { params: { tableId: string } }) 
   }, [params.tableId, search, token]);
 
   useEffect(() => {
-    socket.on("order:update", (updated: Order) => setOrder(updated));
+    socket.on("order:update", (updated: Order) => {
+      if (updated.status === "paid") {
+        setOrder(null);
+        toast.success("Đơn hàng đã thanh toán");
+        return;
+      }
+      setOrder(updated);
+    });
     return () => {
       socket.off("order:update");
     };
@@ -63,7 +72,7 @@ export default function QrMenuPage({ params }: { params: { tableId: string } }) 
     });
     setOrder(created);
     setCart([]);
-    toast.success("Đã gửi đơn đến bếp");
+    toast.success("Đã gửi đơn đến nhân viên");
   }
 
   return (
@@ -90,7 +99,7 @@ export default function QrMenuPage({ params }: { params: { tableId: string } }) 
                 <div className="p-4">
                   <div className="flex justify-between gap-3">
                     <h2 className="font-semibold">{item.name}</h2>
-                    <span className="rounded-full bg-sage px-2.5 py-1 text-sm font-semibold text-mint">${item.price.toFixed(2)}</span>
+                    <span className="rounded-full bg-sage px-2.5 py-1 text-sm font-semibold text-mint">{formatCurrency(item.price)}</span>
                   </div>
                   <p className="mt-2 min-h-10 text-sm leading-5 text-steel">{item.description}</p>
                   <Button className="mt-4 w-full" onClick={() => add(item)}><Plus size={16} /> Thêm vào giỏ</Button>
@@ -100,6 +109,29 @@ export default function QrMenuPage({ params }: { params: { tableId: string } }) 
           </div>
         </section>
         <aside className="surface h-fit p-5 lg:sticky lg:top-20">
+          {order ? (
+            <div className="mb-5 rounded-lg border border-black/10 bg-white p-4 shadow-sm">
+              <div className="mb-3 flex items-start justify-between gap-3">
+                <div>
+                  <p className="text-sm font-semibold text-ink">Theo dõi đơn hàng</p>
+                  <p className="mt-1 text-xs text-steel">Trạng thái hiện tại: {statusLabels[order.status]}</p>
+                </div>
+                <StatusBadge status={order.status} />
+              </div>
+              <div className="space-y-2">
+                {order.items.map((item) => (
+                  <div key={`${order._id}-${item.menuItem}-${item.name}`} className="flex justify-between rounded-md bg-smoke/70 p-2 text-sm">
+                    <span>{item.quantity} x {item.name}</span>
+                    <span className="font-semibold">{formatCurrency(item.price * item.quantity)}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-3 flex justify-between border-t border-black/10 pt-3 text-sm">
+                <span className="font-semibold">Tổng đơn</span>
+                <span className="font-semibold text-mint">{formatCurrency(order.totalPrice)}</span>
+              </div>
+            </div>
+          ) : null}
           <div className="mb-4 flex items-center gap-2">
             <ShoppingCart size={18} className="text-mint" />
             <h2 className="font-semibold">Giỏ hàng</h2>
@@ -109,7 +141,7 @@ export default function QrMenuPage({ params }: { params: { tableId: string } }) 
               <div key={item._id} className="rounded-md bg-smoke/70 p-3">
                 <div className="flex justify-between text-sm font-medium">
                   <span>{item.name}</span>
-                  <span>${(item.price * item.quantity).toFixed(2)}</span>
+                  <span>{formatCurrency(item.price * item.quantity)}</span>
                 </div>
                 <div className="mt-2 flex items-center gap-2">
                   <button className="grid h-8 w-8 place-items-center rounded-md border bg-white" onClick={() => remove(item)}><Minus size={14} /></button>
@@ -121,9 +153,9 @@ export default function QrMenuPage({ params }: { params: { tableId: string } }) 
           </div>
           <div className="mt-5 flex items-center justify-between border-t border-black/10 pt-4">
             <span className="font-semibold">Tổng cộng</span>
-            <span className="text-xl font-semibold text-mint">${total.toFixed(2)}</span>
+            <span className="text-xl font-semibold text-mint">{formatCurrency(total)}</span>
           </div>
-          <Button className="mt-4 w-full" disabled={!cart.length} onClick={submit}><Send size={16} /> Gửi đơn</Button>
+          <Button className="mt-4 w-full" disabled={!cart.length} onClick={submit}><Send size={16} /> Xác nhận đơn hàng</Button>
         </aside>
       </div>
     </main>

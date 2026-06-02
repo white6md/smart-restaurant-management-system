@@ -1,6 +1,6 @@
 # SmartBite - Smart Restaurant Management System
 
-SmartBite is a fullstack restaurant operations system with QR ordering, realtime kitchen updates, role-based admin tools, payment handling, inventory alerts, and analytics.
+SmartBite is a fullstack restaurant operations system with QR ordering, role-based admin tools, table management, inventory alerts, and analytics.
 
 ## Stack
 
@@ -11,11 +11,12 @@ SmartBite is a fullstack restaurant operations system with QR ordering, realtime
 
 ## Features
 
-- Admin: login, user creation, role assignment, account lock/unlock, dashboard, activity history
+- Admin: login, user creation/editing/deletion, role assignment, account lock/unlock for non-admin users, summary dashboard, activity history
 - Manager: menu/category APIs, table management, QR generation, orders, inventory, dashboard
-- Staff: realtime orders, order status updates, table status, payment processing
+- Staff: realtime order intake, order status updates, table status management, payment processing
 - Customer: public QR menu, search, cart, submit order, live order status
 - System: JWT authentication, role middleware, validation, centralized errors, seed data
+- User settings: update profile information and change password
 
 ## Project Structure
 
@@ -54,6 +55,12 @@ docker compose up mongo -d
 
 ```bash
 npm run seed
+```
+
+To reset only menu categories and menu items:
+
+```bash
+npm run seed:menu
 ```
 
 5. Run both apps:
@@ -102,6 +109,28 @@ npm run dev:frontend
 
 The backend reads `backend/.env` and runs on `http://localhost:5000`. The frontend reads `frontend/.env.local` and runs on `http://localhost:3000`.
 
+### Linux file watch limit
+
+If Next.js prints `OS file watch limit reached` while starting the frontend, raise the Linux inotify watcher limit and restart the dev server:
+
+```bash
+sudo sysctl fs.inotify.max_user_watches=524288
+sudo sysctl fs.inotify.max_user_instances=1024
+```
+
+To keep those values after reboot:
+
+```bash
+printf "fs.inotify.max_user_watches=524288\nfs.inotify.max_user_instances=1024\n" | sudo tee /etc/sysctl.d/99-smartbite-inotify.conf
+sudo sysctl --system
+```
+
+If Turbopack still fails after raising the limit, run the frontend with webpack:
+
+```bash
+npm run dev:frontend:webpack
+```
+
 ## Demo Accounts
 
 All seeded accounts use `password123`.
@@ -143,14 +172,15 @@ npm run seed
 ## Main API Groups
 
 - `POST /api/auth/login`
+- `PUT /api/auth/profile`
+- `PUT /api/auth/password`
 - `GET /api/dashboard`
-- `GET|POST /api/users`
+- `GET|POST|PUT|PATCH /api/users`
 - `GET|POST|PUT|DELETE /api/categories`
 - `GET|POST|PUT|DELETE /api/menu`
 - `GET|POST|PUT|DELETE /api/tables`
 - `POST /api/orders/public`
 - `GET|POST|PATCH /api/orders`
-- `GET|POST /api/payments`
 - `GET|POST|PUT /api/inventory`
 - `GET /api/activity`
 

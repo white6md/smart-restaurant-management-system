@@ -5,7 +5,7 @@ import { validate } from "../middlewares/validate.middleware.js";
 
 const router = Router();
 
-router.use(protect, authorize("admin", "manager"));
+router.use(protect, authorize("manager"));
 router.get("/", listInventory);
 router.post("/", inventoryRules, validate, createInventory);
 router.put("/:id", updateInventory);

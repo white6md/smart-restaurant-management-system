@@ -14,6 +14,7 @@ const actionLabels: Record<string, string> = {
   "user.create": "Tạo tài khoản",
   "user.update": "Cập nhật tài khoản",
   "user.toggle": "Khóa/mở tài khoản",
+  "user.delete": "Xóa tài khoản",
   "category.create": "Tạo danh mục",
   "category.update": "Cập nhật danh mục",
   "category.delete": "Xóa danh mục",

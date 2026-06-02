@@ -5,7 +5,8 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import type { ReactNode } from "react";
 import { clsx } from "clsx";
-import { navItems, roleLabels } from "@/lib/constants";
+import { LogOut } from "lucide-react";
+import { navItems } from "@/lib/constants";
 import { useAuth } from "@/store/auth";
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -21,7 +22,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     if (!localStorage.getItem("smartbite-token")) router.replace("/login");
   }, [router]);
 
-  const visibleNav = navItems.filter((item) => user && item.roles.includes(user.role));
+  const visibleNav = navItems.filter((item) => user && item.roles.includes(user.role) && item.href !== "/login");
 
   return (
     <div className="min-h-screen lg:flex">
@@ -34,26 +35,11 @@ export function AppShell({ children }: { children: ReactNode }) {
               <span className="block text-xs font-normal text-white/55">Quản lý nhà hàng</span>
             </span>
           </Link>
-          <span className="rounded-full bg-white/10 px-2.5 py-1 text-xs font-medium text-white/85 lg:hidden">{user?.role ? roleLabels[user.role] : ""}</span>
         </div>
         <nav className="flex gap-2 overflow-x-auto px-3 pb-3 lg:block lg:space-y-1.5 lg:overflow-visible lg:px-4">
           {visibleNav.map((item) => {
             const Icon = item.icon;
             const active = pathname === item.href;
-            if (item.href === "/login") {
-              return (
-                <button
-                  key={item.label}
-                  onClick={() => {
-                    logout();
-                    router.push("/login");
-                  }}
-                  className="mt-2 flex min-w-fit items-center gap-3 rounded-md px-3 py-2.5 text-sm text-white/65 transition hover:bg-white/10 hover:text-white lg:w-full"
-                >
-                  <Icon size={18} /> {item.label}
-                </button>
-              );
-            }
             return (
               <Link
                 key={item.href}
@@ -68,16 +54,22 @@ export function AppShell({ children }: { children: ReactNode }) {
             );
           })}
         </nav>
-        {user ? (
-          <div className="mx-4 mb-5 mt-3 hidden rounded-lg border border-white/10 bg-white/5 p-3 lg:block">
-            <p className="truncate text-sm font-semibold">{user.name}</p>
-            <p className="truncate text-xs text-white/55">{user.email}</p>
-            <p className="mt-2 inline-flex rounded-full bg-amber/20 px-2.5 py-1 text-xs font-semibold text-amber">{roleLabels[user.role]}</p>
-          </div>
-        ) : null}
       </aside>
       <main className="w-full px-4 py-5 lg:ml-72 lg:px-8 lg:py-8">
-        <div className="mx-auto max-w-7xl">{children}</div>
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-5 flex justify-end">
+            <button
+              onClick={() => {
+                logout();
+                router.push("/login");
+              }}
+              className="inline-flex h-10 items-center gap-2 rounded-md border border-black/10 bg-white px-4 text-sm font-semibold text-ink shadow-sm transition hover:border-coral hover:text-coral"
+            >
+              <LogOut size={16} /> Đăng xuất
+            </button>
+          </div>
+          {children}
+        </div>
       </main>
     </div>
   );

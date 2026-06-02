@@ -29,7 +29,7 @@ export default function LoginPage() {
       });
       setSession(data.token, data.user);
       toast.success("Chào mừng đến với SmartBite");
-      router.push(data.user.role === "staff" ? "/kitchen" : "/dashboard");
+      router.push(data.user.role === "staff" ? "/orders" : "/dashboard");
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Đăng nhập thất bại");
     } finally {
@@ -38,41 +38,31 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="grid min-h-screen bg-paper lg:grid-cols-[1fr_460px]">
-      <section className="relative hidden overflow-hidden bg-ink lg:block">
-        <img className="h-full w-full object-cover opacity-80" src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1600&q=80" alt="" />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/50 to-transparent" />
-        <div className="absolute left-12 top-12 max-w-2xl text-white">
-          <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-lg bg-mint shadow-lift">
-            <ChefHat size={30} />
+    <main className="relative min-h-screen overflow-hidden bg-ink">
+      <img className="absolute inset-0 h-full w-full object-cover opacity-75" src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1800&q=80" alt="" />
+      <div className="absolute inset-0 bg-ink/60" />
+      <section className="relative z-10 flex min-h-screen items-center justify-center px-5 py-8">
+        <form onSubmit={onSubmit} className="w-full max-w-md rounded-xl border border-white/20 bg-white/95 p-7 shadow-lift backdrop-blur-md sm:p-8">
+          <div className="mb-7 text-center">
+            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-lg bg-mint text-white shadow-soft">
+              <ChefHat size={30} />
+            </div>
+            <h1 className="text-3xl font-semibold tracking-normal text-[#101816]">SmartBite</h1>
+            <p className="mt-2 text-sm font-medium leading-6 text-[#4b5b56]">Quản lý nhà hàng thông minh</p>
           </div>
-          <h1 className="text-6xl font-semibold tracking-normal">SmartBite</h1>
-          <p className="mt-5 max-w-xl text-lg leading-8 text-white/82">Vận hành nhà hàng thông minh từ gọi món bằng QR, bếp realtime, thanh toán đến phân tích doanh thu.</p>
-        </div>
-        <div className="absolute bottom-10 left-12 flex gap-3 text-sm text-white/80">
-          <span className="rounded-full bg-white/12 px-4 py-2 backdrop-blur">Bếp realtime</span>
-          <span className="rounded-full bg-white/12 px-4 py-2 backdrop-blur">Gọi món QR</span>
-          <span className="rounded-full bg-white/12 px-4 py-2 backdrop-blur">Phân tích</span>
-        </div>
-      </section>
-      <section className="flex items-center justify-center px-5">
-        <form onSubmit={onSubmit} className="surface w-full max-w-sm p-7">
           <div className="mb-6">
-            <p className="text-sm font-semibold uppercase tracking-wide text-mint">Bảng điều khiển nhà hàng</p>
-            <h2 className="mt-2 text-3xl font-semibold text-ink">Đăng nhập</h2>
+            <h2 className="text-2xl font-semibold text-[#101816]">Đăng nhập hệ thống</h2>
+            <p className="mt-2 text-sm leading-6 text-[#4b5b56]">Truy cập bảng điều khiển để quản lý đơn hàng, bàn ăn và thực đơn.</p>
           </div>
-          <label className="mb-3 block text-sm font-medium">
+          <label className="mb-3 block text-sm font-semibold text-[#1f2c28]">
             Email
-            <Input className="mt-1" value={email} onChange={(event) => setEmail(event.target.value)} type="email" />
+            <Input className="mt-2 text-[#101816]" value={email} onChange={(event) => setEmail(event.target.value)} type="email" />
           </label>
-          <label className="mb-5 block text-sm font-medium">
+          <label className="mb-5 block text-sm font-semibold text-[#1f2c28]">
             Mật khẩu
-            <Input className="mt-1" value={password} onChange={(event) => setPassword(event.target.value)} type="password" />
+            <Input className="mt-2 text-[#101816]" value={password} onChange={(event) => setPassword(event.target.value)} type="password" />
           </label>
-          <Button disabled={loading} className="w-full">{loading ? "Đang đăng nhập..." : "Đăng nhập"}</Button>
-          <div className="mt-4 rounded-md bg-smoke p-3 text-xs leading-5 text-steel">
-            Sau khi seed dữ liệu, dùng admin@smartbite.local, manager@smartbite.local hoặc staff@smartbite.local với mật khẩu password123.
-          </div>
+          <Button disabled={loading} className="h-12 w-full text-base">{loading ? "Đang đăng nhập..." : "Đăng nhập"}</Button>
         </form>
       </section>
     </main>

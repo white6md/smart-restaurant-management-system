@@ -33,8 +33,19 @@ export const updateUser = asyncHandler(async (req, res) => {
 export const toggleUser = asyncHandler(async (req, res) => {
   const user = await User.findById(req.params.id);
   if (!user) throw new ApiError(404, "Không tìm thấy người dùng");
+  if (user.role === "admin") throw new ApiError(400, "Không thể khóa tài khoản quản trị");
   user.isActive = !user.isActive;
   await user.save();
   await logActivity({ actor: req.user._id, action: "user.toggle", entity: "User", entityId: user._id });
   res.json({ id: user._id, isActive: user.isActive });
+});
+
+export const deleteUser = asyncHandler(async (req, res) => {
+  const user = await User.findById(req.params.id);
+  if (!user) throw new ApiError(404, "Không tìm thấy người dùng");
+  if (user.role === "admin") throw new ApiError(400, "Không thể xóa tài khoản quản trị");
+
+  await user.deleteOne();
+  await logActivity({ actor: req.user._id, action: "user.delete", entity: "User", entityId: user._id });
+  res.status(204).end();
 });

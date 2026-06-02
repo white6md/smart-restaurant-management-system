@@ -8,4 +8,4 @@ export type MenuItem = { _id: string; name: string; description: string; price: 
 export type Table = { _id: string; number: string; capacity: number; status: TableStatus; qrCode?: string; qrToken?: string };
 export type OrderItem = { menuItem: string; name: string; price: number; quantity: number; note?: string };
 export type Order = { _id: string; table: Table; items: OrderItem[]; totalPrice: number; status: OrderStatus; customerName?: string; note?: string; createdAt: string };
-export type Payment = { _id: string; order: Order; amount: number; method: "cash" | "card" | "e-wallet"; status: string; createdAt: string };
+export type Payment = { _id: string; order: Order; amount: number; method: "cash"; status: string; createdAt: string };

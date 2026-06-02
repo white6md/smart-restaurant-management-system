@@ -7,6 +7,7 @@ type AuthState = {
   user: User | null;
   token: string | null;
   setSession: (token: string, user: User) => void;
+  setUser: (user: User) => void;
   hydrate: () => void;
   logout: () => void;
 };
@@ -18,6 +19,10 @@ export const useAuth = create<AuthState>((set) => ({
     localStorage.setItem("smartbite-token", token);
     localStorage.setItem("smartbite-user", JSON.stringify(user));
     set({ token, user });
+  },
+  setUser: (user) => {
+    localStorage.setItem("smartbite-user", JSON.stringify(user));
+    set({ user });
   },
   hydrate: () => {
     const token = localStorage.getItem("smartbite-token");

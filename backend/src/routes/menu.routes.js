@@ -7,8 +7,8 @@ import { validate } from "../middlewares/validate.middleware.js";
 const router = Router();
 
 router.get("/", listMenu);
-router.post("/", protect, authorize("admin", "manager"), upload.single("imageFile"), menuRules, validate, createMenuItem);
-router.put("/:id", protect, authorize("admin", "manager"), upload.single("imageFile"), updateMenuItem);
-router.delete("/:id", protect, authorize("admin", "manager"), deleteMenuItem);
+router.post("/", protect, authorize("manager"), upload.single("imageFile"), menuRules, validate, createMenuItem);
+router.put("/:id", protect, authorize("manager"), upload.single("imageFile"), updateMenuItem);
+router.delete("/:id", protect, authorize("manager"), deleteMenuItem);
 
 export default router;

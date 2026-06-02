@@ -34,6 +34,11 @@ export const listOrders = asyncHandler(async (req, res) => {
   const filter = {};
   if (req.query.status) filter.status = req.query.status;
   if (req.query.table) filter.table = req.query.table;
+  if (req.query.history === "true") {
+    filter.createdAt = { $gte: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000) };
+  } else {
+    filter.status = filter.status || { $ne: "paid" };
+  }
   const orders = await Order.find(filter).populate("table").sort("-createdAt").limit(100);
   res.json(orders);
 });
