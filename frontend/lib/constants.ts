@@ -2,12 +2,19 @@ import { Activity, ClipboardList, History, LayoutDashboard, LogOut, MenuSquare, 
 import type { LucideIcon } from "lucide-react";
 import type { Role } from "@/types";
 
-const browserBackendUrl = typeof window !== "undefined" && window.location.hostname !== "localhost"
-  ? `${window.location.protocol}//${window.location.hostname}:5000`
-  : "";
+const browserBackendUrl = (() => {
+  if (typeof window === "undefined") return "";
+  const hostname = window.location.hostname;
+  const isPrivateLan =
+    hostname.startsWith("192.168.") ||
+    hostname.startsWith("10.") ||
+    /^172\.(1[6-9]|2\d|3[0-1])\./.test(hostname);
 
-export const API_URL = browserBackendUrl ? `${browserBackendUrl}/api` : process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
-export const SOCKET_URL = browserBackendUrl || process.env.NEXT_PUBLIC_SOCKET_URL || "http://localhost:5000";
+  return isPrivateLan ? `${window.location.protocol}//${hostname}:5000` : "";
+})();
+
+export const API_URL = process.env.NEXT_PUBLIC_API_URL || (browserBackendUrl ? `${browserBackendUrl}/api` : "http://localhost:5000/api");
+export const SOCKET_URL = process.env.NEXT_PUBLIC_SOCKET_URL || browserBackendUrl || "http://localhost:5000";
 
 type NavItem = { href: string; label: string; icon: LucideIcon; roles: Role[] };
 
