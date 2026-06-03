@@ -15,8 +15,14 @@ server.on("error", (error) => {
   throw error;
 });
 
-connectDB().then(() => {
-  server.listen(env.port, () => {
-    console.log(`SmartBite API running on port ${env.port}`);
+connectDB()
+  .then(() => {
+    server.listen(env.port, () => {
+      console.log(`SmartBite API running on port ${env.port}`);
+    });
+  })
+  .catch((error) => {
+    console.error("Failed to start SmartBite API");
+    console.error(error);
+    process.exit(1);
   });
-});
