@@ -2,7 +2,7 @@
   "name": "smartbite",
   "version": "1.0.0",
   "private": true,
-  "description": "SmartBite - Smart Restaurant Management System",
+  "description": "SmartBite - Spicy Noodle Shop Management System",
   "scripts": {
     "dev": "concurrently \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\"",
     "dev:backend": "npm run dev --prefix backend",

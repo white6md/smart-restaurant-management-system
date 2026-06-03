@@ -5,7 +5,7 @@ import { validate } from "../middlewares/validate.middleware.js";
 
 const router = Router();
 
-router.use(protect, authorize("admin"));
+router.use(protect, authorize("admin", "manager"));
 router.get("/", listUsers);
 router.post("/", userRules, validate, createUser);
 router.put("/:id", updateUser);

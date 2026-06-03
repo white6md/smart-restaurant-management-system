@@ -5,7 +5,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "SmartBite",
-  description: "Hệ thống quản lý nhà hàng thông minh"
+  description: "Hệ thống quản lý quán mì cay thông minh"
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

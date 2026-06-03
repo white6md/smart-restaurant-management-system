@@ -13,8 +13,8 @@ import type { User } from "@/types";
 export default function LoginPage() {
   const router = useRouter();
   const { setSession, hydrate } = useAuth();
-  const [email, setEmail] = useState("admin@smartbite.local");
-  const [password, setPassword] = useState("password123");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
 
   useEffect(() => hydrate(), [hydrate]);
@@ -39,7 +39,7 @@ export default function LoginPage() {
 
   return (
     <main className="relative min-h-screen overflow-hidden bg-ink">
-      <img className="absolute inset-0 h-full w-full object-cover opacity-75" src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1800&q=80" alt="" />
+      <img className="absolute inset-0 h-full w-full object-cover opacity-75" src="https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?auto=format&fit=crop&w=1800&q=80" alt="" />
       <div className="absolute inset-0 bg-ink/60" />
       <section className="relative z-10 flex min-h-screen items-center justify-center px-5 py-8">
         <form onSubmit={onSubmit} className="w-full max-w-md rounded-xl border border-white/20 bg-white/95 p-7 shadow-lift backdrop-blur-md sm:p-8">
@@ -48,19 +48,19 @@ export default function LoginPage() {
               <ChefHat size={30} />
             </div>
             <h1 className="text-3xl font-semibold tracking-normal text-[#101816]">SmartBite</h1>
-            <p className="mt-2 text-sm font-medium leading-6 text-[#4b5b56]">Quản lý nhà hàng thông minh</p>
+            <p className="mt-2 text-sm font-medium leading-6 text-[#4b5b56]">Quản lý quán mì cay thông minh</p>
           </div>
           <div className="mb-6">
             <h2 className="text-2xl font-semibold text-[#101816]">Đăng nhập hệ thống</h2>
-            <p className="mt-2 text-sm leading-6 text-[#4b5b56]">Truy cập bảng điều khiển để quản lý đơn hàng, bàn ăn và thực đơn.</p>
+            <p className="mt-2 text-sm leading-6 text-[#4b5b56]">Truy cập bảng điều khiển để quản lý đơn hàng, bàn ăn và thực đơn mì cay.</p>
           </div>
           <label className="mb-3 block text-sm font-semibold text-[#1f2c28]">
             Email
-            <Input className="mt-2 text-[#101816]" value={email} onChange={(event) => setEmail(event.target.value)} type="email" />
+            <Input className="mt-2 text-[#101816]" value={email} onChange={(event) => setEmail(event.target.value)} type="email" required />
           </label>
           <label className="mb-5 block text-sm font-semibold text-[#1f2c28]">
             Mật khẩu
-            <Input className="mt-2 text-[#101816]" value={password} onChange={(event) => setPassword(event.target.value)} type="password" />
+            <Input className="mt-2 text-[#101816]" value={password} onChange={(event) => setPassword(event.target.value)} type="password" required />
           </label>
           <Button disabled={loading} className="h-12 w-full text-base">{loading ? "Đang đăng nhập..." : "Đăng nhập"}</Button>
         </form>

@@ -16,6 +16,7 @@ import { useAuth } from "@/store/auth";
 import type { Order } from "@/types";
 
 const pageSize = 6;
+const previewItemLimit = 3;
 
 export default function OrderHistoryPage() {
   const router = useRouter();
@@ -91,26 +92,33 @@ export default function OrderHistoryPage() {
       </Panel>
       <div className="mt-5 grid gap-5 lg:grid-cols-2 xl:grid-cols-3">
         {paginatedOrders.map((order) => (
-          <Panel key={order._id}>
-            <div className="mb-4 flex items-start justify-between gap-4">
-              <div>
-                <h2 className="text-lg font-semibold">Bàn {order.table?.number}</h2>
-                <p className="text-sm text-slate-600">{new Date(order.createdAt).toLocaleString()}</p>
-              </div>
-              <StatusBadge status={order.status} />
-            </div>
-            <div className="space-y-2">
-              {order.items.map((item) => (
-                <div key={`${order._id}-${item.menuItem}-${item.name}`} className="rounded-md bg-smoke/70 p-3 text-sm">
-                  <div className="flex justify-between gap-3">
-                    <span>{item.quantity} x {item.name}</span>
-                    <span className="font-semibold">{formatCurrency(item.price * item.quantity)}</span>
-                  </div>
-                  {item.note ? <p className="mt-1 text-steel">{item.note}</p> : null}
+          <Panel key={order._id} className="flex h-full min-h-[318px] flex-col">
+            <div className="flex flex-1 flex-col">
+              <div className="mb-4 flex items-start justify-between gap-4">
+                <div>
+                  <h2 className="text-lg font-semibold">Bàn {order.table?.number}</h2>
+                  <p className="text-sm text-slate-600">{new Date(order.createdAt).toLocaleString()}</p>
                 </div>
-              ))}
+                <StatusBadge status={order.status} />
+              </div>
+              <div className="space-y-2">
+                {order.items.slice(0, previewItemLimit).map((item) => (
+                  <div key={`${order._id}-${item.menuItem}-${item.name}`} className="rounded-md bg-smoke/70 p-3 text-sm">
+                    <div className="flex justify-between gap-3">
+                      <span>{item.quantity} x {item.name}</span>
+                      <span className="font-semibold">{formatCurrency(item.price * item.quantity)}</span>
+                    </div>
+                    {item.note ? <p className="mt-1 text-steel">{item.note}</p> : null}
+                  </div>
+                ))}
+                {order.items.length > previewItemLimit ? (
+                  <div className="rounded-md border border-dashed border-black/10 bg-white p-3 text-center text-sm font-medium text-steel">
+                    + {order.items.length - previewItemLimit} món khác
+                  </div>
+                ) : null}
+              </div>
             </div>
-            <div className="mt-5 border-t border-black/10 pt-4">
+            <div className="mt-auto border-t border-black/10 pt-4">
               <div className="flex items-center justify-between">
                 <span className="text-sm font-medium text-slate-600">Tổng tiền</span>
                 <span className="text-xl font-semibold text-ink">{formatCurrency(order.totalPrice)}</span>

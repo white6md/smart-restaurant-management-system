@@ -33,9 +33,9 @@ async function run() {
   ]);
 
   const [admin, manager, staff] = await User.create([
-    { name: "Quản trị SmartBite", email: "admin@smartbite.local", password: "password123", role: "admin" },
-    { name: "Quản lý nhà hàng", email: "manager@smartbite.local", password: "password123", role: "manager" },
-    { name: "Nhân viên phục vụ", email: "staff@smartbite.local", password: "password123", role: "staff" }
+    { name: "Quản trị SmartBite", email: "admin@smartbite.vn", password: "password123", role: "admin" },
+    { name: "Quản lý quán mì cay", email: "manager@smartbite.vn", password: "password123", role: "manager" },
+    { name: "Nhân viên phục vụ", email: "staff@smartbite.vn", password: "password123", role: "staff" }
   ]);
 
   const createdCategories = await Category.create(menuCategories.map(({ name, description }) => ({ name, description })));
@@ -87,9 +87,9 @@ async function run() {
   await ActivityLog.create({ actor: admin._id, action: "seed.run", entity: "Hệ thống" });
 
   console.log("Đã khởi tạo dữ liệu mẫu");
-  console.log("admin@smartbite.local / password123");
-  console.log("manager@smartbite.local / password123");
-  console.log("staff@smartbite.local / password123");
+  console.log("admin@smartbite.vn / password123");
+  console.log("manager@smartbite.vn / password123");
+  console.log("staff@smartbite.vn / password123");
   process.exit(0);
 }
 
